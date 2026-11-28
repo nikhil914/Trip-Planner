@@ -17,7 +17,7 @@
     "@libsql/client": "^0.18.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@openrouter/ai-sdk-provider": "^3.1.0",
-    "ai": "^7.0.177",
+    "ai": "^7.0.181",
     "cmdk": "^1.1.1",
     "drizzle-orm": "^0.45.4",
     "next": "16.4.6",
