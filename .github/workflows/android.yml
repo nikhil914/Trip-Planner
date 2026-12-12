@@ -65,6 +65,15 @@ jobs:
           APP_VERSION: ${{ inputs.version || (startsWith(github.ref, 'refs/tags/v') && github.ref_name) || '' }}
         run: ./gradlew :app:assembleRelease
 
+      - name: Check Room schemas are committed
+        run: |
+          if [ -n "$(git status --porcelain app/schemas)" ]; then
+            git add -N app/schemas
+            git --no-pager diff app/schemas
+            echo "::error title=Room schema::The database schema changed. Commit android/app/schemas (see the diff above)."
+            exit 1
+          fi
+
       - name: APK size
         run: |
           apk=$(ls app/build/outputs/apk/release/*.apk | head -n 1)
@@ -84,6 +93,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:

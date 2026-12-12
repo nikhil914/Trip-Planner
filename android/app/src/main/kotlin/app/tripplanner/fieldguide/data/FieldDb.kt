@@ -18,7 +18,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         ExpenseEntity::class,
     ],
     version = 2,
-    exportSchema = false,
+    exportSchema = true,
 )
 abstract class FieldDb : RoomDatabase() {
     abstract fun itineraryDao(): ItineraryDao

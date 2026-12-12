@@ -81,6 +81,11 @@ kotlin {
     }
 }
 
+ksp {
+    // Exported schemas are committed so migrations can be checked against them.
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
